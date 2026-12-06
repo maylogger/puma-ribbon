@@ -1,7 +1,7 @@
 {
   "type": "module",
   "scripts": {
-    "build": "mkdir -p build && scriptc build puma-ribbon.ts -o build/puma-ribbon"
+    "build": "scriptc build puma-ribbon.ts -o puma-ribbon"
   },
   "dependencies": {
     "tui": "^0.2.0"
