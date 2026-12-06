@@ -1,6 +1,4 @@
 import { inflateSync } from "node:zlib";
-import { resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { oceanflowPng } from "./image.ts";
 import {
@@ -1107,7 +1105,8 @@ export const ribbonOptions = {
   keys,
 };
 
-const entry = process.argv[1] ? resolve(process.argv[1]) : "";
-if (entry && fileURLToPath(import.meta.url) === entry) {
+// Node 直接跑時 argv[1] 是 .ts；scriptc 編譯後 argv[1] 是二進位路徑，
+// import.meta.url 仍指向原始 .ts，兩者不相等。改用 import.meta.main。
+if (import.meta.main) {
   runApp(ribbonOptions);
 }
