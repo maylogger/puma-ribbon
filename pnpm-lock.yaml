@@ -12,6 +12,9 @@ importers:
         specifier: ^0.2.0
         version: 0.2.0
     devDependencies:
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
       scriptc:
         specifier: ^0.5.0
         version: 0.5.0
@@ -119,6 +122,9 @@ packages:
   '@scriptc/runtime-win32-x64-msvc@0.5.0':
     resolution: {integrity: sha512-1cYf0SWEuE/alRebahh86XcqoSP5tPKTi9wfXmme7H+3Y59OD+4JXcJZjBZRrjIOMZb2BjoHQmgOU4QyMINZGw==}
 
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
+
   scriptc@0.5.0:
     resolution: {integrity: sha512-tTi+fvLbWwM0kUpJHo4yidzz16/fH8VAULiJkRRvKQCFGinKSoBumKouJYMfG4jnUo+ABg4yS+785hdJGPwVuA==}
     engines: {node: '>=24'}
@@ -127,6 +133,9 @@ packages:
   tui@0.2.0:
     resolution: {integrity: sha512-4qpO/gqSPCDb3ybgxyZEAKHS1hbV2HuaPSlNMzOaRSvVpO7eMQG2O6magU00eHpuZVwiLhBkDrCtVBHdd2i1IQ==}
     engines: {node: '>=24'}
+
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
 snapshots:
 
@@ -214,6 +223,10 @@ snapshots:
   '@scriptc/runtime-win32-x64-msvc@0.5.0':
     optional: true
 
+  '@types/node@26.6.11':
+    dependencies:
+      undici-types: 8.9.0
+
   scriptc@0.5.0:
     optionalDependencies:
       '@scriptc/cli-darwin-arm64': 0.5.0
@@ -225,3 +238,5 @@ snapshots:
       '@scriptc/cli-win32-x64-msvc': 0.5.0
 
   tui@0.2.0: {}
+
+  undici-types@8.9.0: {}
