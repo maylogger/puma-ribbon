@@ -1,8 +1,8 @@
 import { inflateSync } from "node:zlib";
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { oceanflowPng } from "./image.ts";
 import {
   type Frame,
   type Key,
@@ -179,18 +179,7 @@ interface Texture {
   height: number;
 }
 
-const here = dirname(fileURLToPath(import.meta.url));
-
-function texturePath() {
-  const name = join("images", "oceanflow.png");
-  const beside = join(here, name);
-  if (existsSync(beside)) return beside;
-  const cwd = join(process.cwd(), name);
-  return existsSync(cwd) ? cwd : null;
-}
-
-function decodePng(path: string) {
-  const buf = readFileSync(path);
+function decodePng(buf: Buffer) {
   let offset = 8;
   let width = 0;
   let height = 0;
@@ -322,10 +311,8 @@ function rotateQuarter(src: Texture): Texture {
 }
 
 function loadTexture(): Texture | null {
-  const path = texturePath();
-  if (!path) return null;
   try {
-    const decoded = decodePng(path);
+    const decoded = decodePng(Buffer.from(oceanflowPng, "base64"));
     const longest = Math.max(decoded.width, decoded.height);
     const scale = Math.min(1, 720 / longest);
     const width = Math.max(1, Math.round(decoded.width * scale));
