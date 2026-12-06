@@ -1,4 +1,4 @@
-# puma-ribbon
+# 終端機洋流飄帶
 
 終端機裡的飄帶動畫。用 [tui](https://github.com/vercel-labs/tui) 畫的，可用 Node 直接跑，或編成原生執行檔。
 
